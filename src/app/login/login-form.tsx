@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { useAuthStore } from "@/lib/store/auth-store";
-import { Eye, EyeOff, ArrowRight, Mail, Lock, AlertCircle } from "lucide-react";
+import { useAuthStore, type UserRole } from "@/lib/store/auth-store";
+import { Eye, EyeOff, ArrowRight, Mail, Lock, AlertCircle, Shield, User as UserIcon } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 
 interface LoginFormProps {
@@ -19,7 +19,7 @@ export default function LoginForm({ initialError = "" }: LoginFormProps) {
   const [error, setError] = useState(initialError);
   const [loading, setLoading] = useState(false);
 
-  const { login, signInWithGoogle, isAuthenticated, user } = useAuthStore();
+  const { login, loginAsMock, signInWithGoogle, isAuthenticated, user } = useAuthStore();
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectParam = searchParams.get("redirect") || "/";
@@ -92,6 +92,45 @@ export default function LoginForm({ initialError = "" }: LoginFormProps) {
                 <p className="text-sm font-medium">{error}</p>
               </div>
             )}
+
+            {/* Mock Login Quick Action Badges */}
+            <div className="mb-6 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/50">
+              <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant block mb-2.5 text-center">
+                Instant Demo Logins
+              </span>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    loginAsMock("admin");
+                    router.push("/admin");
+                  }}
+                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-xs font-bold text-amber-900 dark:text-amber-200 transition-all cursor-pointer shadow-xs"
+                  id="mock-admin-btn"
+                >
+                  <Shield className="w-3.5 h-3.5 text-amber-600" />
+                  <span>Admin Demo</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    loginAsMock("user");
+                    router.push(redirectParam !== "/" ? redirectParam : "/products");
+                  }}
+                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-primary/10 hover:bg-primary/20 border border-primary/20 text-xs font-bold text-primary transition-all cursor-pointer shadow-xs"
+                  id="mock-user-btn"
+                >
+                  <UserIcon className="w-3.5 h-3.5" />
+                  <span>Customer Demo</span>
+                </button>
+              </div>
+              <p className="text-[11px] text-center text-on-surface-variant/80 mt-2">
+                One-click instant login or use credentials below:
+              </p>
+              <p className="text-[10px] text-center text-on-surface-variant/70 mt-0.5">
+                Admin: <code className="font-mono text-primary font-bold">admin@madrasflavours.com</code> / <code className="font-mono">Admin@123</code>
+              </p>
+            </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               {/* Email */}
