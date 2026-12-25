@@ -23,10 +23,13 @@ export default async function ProductsPage({ searchParams }: Props) {
 
     if (data && data.length > 0) {
       initialProducts = data.map(rowToProduct);
+    } else {
+      const { products: fallback } = await import("@/lib/data/products");
+      initialProducts = fallback;
     }
   } catch {
-    // DB unreachable — the page will render with an empty catalog.
-    // The client-side store will retry fetching when it mounts.
+    const { products: fallback } = await import("@/lib/data/products");
+    initialProducts = fallback;
   }
 
   return <ProductsClient initialProducts={initialProducts} category={category ?? null} />;
