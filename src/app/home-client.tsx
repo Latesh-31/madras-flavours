@@ -134,8 +134,8 @@ export default function HomeClient() {
             {/* Left Visual */}
             <div className="relative aspect-video lg:aspect-4/3 rounded-3xl overflow-hidden border border-white/10 shadow-lg">
               <Image
-                src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&q=80&w=1200"
-                alt="Wild Forest Beekeeping and Honey Harvesting"
+                src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&q=80&w=1200"
+                alt="Traditional Indian Spice Market and Heritage Spices"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
@@ -164,10 +164,10 @@ export default function HomeClient() {
               {/* Statistics */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-white/10">
                 {[
-                  { end: 100, label: "Pure & Raw", suffix: "%" },
-                  { end: 45, label: "Native Apiaries", suffix: "+" },
+                  { end: 100, label: "Pure Spices", suffix: "%" },
+                  { end: 50, label: "Heritage Farms", suffix: "+" },
                   { end: 99, label: "Satisfaction", suffix: "%" },
-                  { end: 0, label: "Added Sugars", suffix: "%" },
+                  { end: 0, label: "Added Dyes", suffix: "%" },
                 ].map((stat) => (
                   <div key={stat.label} className="flex flex-col">
                     <span className="text-2xl font-black text-amber-400 font-heading">
