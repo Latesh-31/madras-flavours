@@ -60,30 +60,22 @@ function checkRateLimit(ip: string, pathname: string): boolean {
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Only rate-limit API routes
-  if (pathname.startsWith("/api/")) {
-    const ip =
-      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      request.headers.get("x-real-ip") ||
-      "anonymous";
-
-    if (!checkRateLimit(ip, pathname)) {
-      return NextResponse.json(
-        { error: "Too many requests. Please slow down and try again." },
-        {
-          status: 429,
-          headers: {
-            "Retry-After": "60",
-            "X-RateLimit-Limit": String(getLimit(pathname)?.max ?? 0),
-          },
-        }
-      );
-    }
+  // Static assets and internal next files
+  if (
+    pathname.startsWith("/_next") ||
+    pathname.startsWith("/images") ||
+    pathname.startsWith("/favicon") ||
+    pathname.includes(".")
+  ) {
+    return NextResponse.next();
   }
 
-  return NextResponse.next();
+  // Rewrite all routes to 404
+  const notFoundUrl = request.nextUrl.clone();
+  notFoundUrl.pathname = "/_not-found";
+  return NextResponse.rewrite(notFoundUrl, { status: 404 });
 }
 
 export const config = {
-  matcher: ["/api/:path*"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };
