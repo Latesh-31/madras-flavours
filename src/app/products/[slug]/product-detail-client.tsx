@@ -49,20 +49,20 @@ interface Review {
 
 const MOCK_FAQS = [
   {
-    question: "What makes our honey 'raw' and 'unfiltered'?",
-    answer: "Our honey is never heated above natural hive temperatures (below 40°C) and is only coarsely strained to remove large impurities like beeswax. This preserves beneficial enzymes, antioxidants, vitamins, and pollen that are often destroyed by commercial pasteurization and fine filtration."
+    question: "What makes Madras Flavours spices 100% natural?",
+    answer: "Our spices are never mixed with starch fillers, spent powders, or artificial food dyes. We source whole sun-dried spices directly from heritage South Indian farms and slow stone-mill them at controlled temperatures to lock in volatile aroma oils, natural curcumin, and piperine."
   },
   {
-    question: "What is A2 Bilona Ghee and why is it superior?",
-    answer: "A2 Bilona Ghee is made from the milk of indigenous Indian cows (like Gir, Sahiwal) which produce A2 beta-casein protein. It's prepared using the traditional Vedic bilona method where curd is churned to extract butter, then slow-cooked. This process retains vital nutrients, CLA, and fat-soluble vitamins, making it highly digestible and nutrient-dense compared to industrial ghee."
+    question: "Are there any artificial colors or preservatives added?",
+    answer: "Zero. The vivid golden yellow of our turmeric and rich crimson of our red chilli powder come 100% from sun-ripened crops harvested at their peak. No artificial food coloring, lead chromate, MSG, or synthetic preservatives are ever used."
   },
   {
-    question: "Are your cold-pressed oils truly 'cold-pressed'?",
-    answer: "Yes, our oils are extracted using traditional wooden ghani (Kolhu) presses at very low temperatures (below 40°C). This ensures that the natural nutrients, flavors, and aromas are preserved, unlike refined oils that use high heat and chemical solvents."
+    question: "How are Madras Flavours spices ground?",
+    answer: "We use traditional low-temperature stone-milling. Unlike high-speed industrial pulverizers that heat up and burn volatile aromatic compounds, our gentle stone-grinding process preserves full sensory flavor and culinary potency."
   },
   {
-    question: "How do I store your products to maintain freshness?",
-    answer: "Raw honey should be stored in a cool, dry place away from direct sunlight. It will naturally crystallize over time; this is a sign of purity and can be reversed by gently warming. Ghee and oils are shelf-stable and best stored in airtight containers away from moisture and heat. Refrigeration is not required but can extend shelf life."
+    question: "How do I store Madras Flavours spices to maintain freshness?",
+    answer: "Store in clean, airtight containers away from direct sunlight, moisture, and cooking steam. Reseal tightly after each use to keep your spices vibrant and intensely aromatic for up to 12 months."
   }
 ];
 
