@@ -53,17 +53,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const resolvedParams = await params;
   const slug = resolvedParams.slug;
-  const supabase = await createClient();
 
-  const { data: row } = await supabase
-    .from("products")
-    .select("*")
-    .eq("slug", slug)
-    .single();
-
-  const initialProduct = row
-    ? rowToProduct(row)
-    : fallbackProducts.find((p) => p.slug === slug);
+  const initialProduct = fallbackProducts.find((p) => p.slug === slug);
 
   return <ProductDetailClient initialProduct={initialProduct} slug={slug} />;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import dynamic from "next/dynamic";
+// Client providers
 import { AuthProvider } from "@/components/auth-provider";
 import { ToastContainer } from "@/components/toast";
 import { CartDrawer } from "@/components/cart-drawer";
@@ -36,15 +36,10 @@ if (typeof window !== "undefined" && process.env.NODE_ENV === "development") {
   };
 }
 
-const RouteLoader = dynamic(
-  () => import("@/components/route-loader").then((mod) => mod.RouteLoader),
-  { ssr: false }
-);
-
+// ClientProviders
 export function ClientProviders({ children }: { children: React.ReactNode }) {
   return (
     <AuthProvider>
-      <RouteLoader />
       <ToastContainer />
       <CartDrawer />
       {children}

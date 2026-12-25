@@ -38,6 +38,13 @@ export function Navbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Dynamic prefetching on hover/focus for sub-millisecond instant SPA transitions
+  const prefetchRoute = (href: string) => {
+    if (href && !href.startsWith("#") && !href.startsWith("/#") && !href.startsWith("http")) {
+      router.prefetch(href);
+    }
+  };
+
   const navLinks = [
     { label: "Home", href: "/" },
     { label: "Products", href: "/products" },
@@ -101,6 +108,9 @@ export function Navbar() {
               <Link
                 key={link.label}
                 href={link.href}
+                prefetch={true}
+                onMouseEnter={() => prefetchRoute(link.href)}
+                onTouchStart={() => prefetchRoute(link.href)}
                 onClick={(e) => handleNavLinkClick(e, link.label, link.href)}
                 className={`text-sm font-medium transition-colors relative pb-1 ${
                   pathname === link.href
@@ -206,6 +216,7 @@ export function Navbar() {
             {/* Shop Now CTA */}
             <Link
               href="/products"
+              prefetch={true}
               className="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full gradient-primary text-white text-sm font-semibold hover:shadow-lg hover:shadow-amber-500/25 transition-all duration-300 ml-1"
               id="shop-now-cta"
             >
@@ -222,11 +233,13 @@ export function Navbar() {
                 <Link
                   key={link.label}
                   href={link.href}
+                  prefetch={true}
                   className={`text-base font-medium transition-colors py-2 ${
                     pathname === link.href
                       ? "text-primary font-semibold"
                       : "text-on-surface hover:text-primary"
                   }`}
+                  onTouchStart={() => prefetchRoute(link.href)}
                   onClick={(e) => {
                     setMobileOpen(false);
                     handleNavLinkClick(e, link.label, link.href);

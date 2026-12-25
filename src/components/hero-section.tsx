@@ -273,6 +273,7 @@ export function HeroSection() {
               <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
                 <Link
                   href="/products"
+                  prefetch={true}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full gradient-primary text-white font-semibold text-sm hover:shadow-lg hover:shadow-amber-500/25 transition-all shadow-md"
                 >
                   Shop Pure Spices

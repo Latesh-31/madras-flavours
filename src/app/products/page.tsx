@@ -12,25 +12,9 @@ interface Props {
 export default async function ProductsPage({ searchParams }: Props) {
   const { category } = await searchParams;
 
-  let initialProducts: ReturnType<typeof rowToProduct>[] = [];
-  try {
-    const supabase = await createClient();
-    const { data } = await supabase
-      .from("products")
-      .select("*")
-      .order("created_at", { ascending: true })
-      .order("id", { ascending: true });
-
-    if (data && data.length > 0) {
-      initialProducts = data.map(rowToProduct);
-    } else {
-      const { products: fallback } = await import("@/lib/data/products");
-      initialProducts = fallback;
-    }
-  } catch {
-    const { products: fallback } = await import("@/lib/data/products");
-    initialProducts = fallback;
-  }
+  // Serve instant catalog fallback with no blocking network roundtrip
+  const { products: fallback } = await import("@/lib/data/products");
+  const initialProducts = fallback;
 
   return <ProductsClient initialProducts={initialProducts} category={category ?? null} />;
 }

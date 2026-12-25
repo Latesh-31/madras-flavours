@@ -39,6 +39,7 @@ export function ProductCard({ product, variant = "default" }: ProductCardProps) 
   return (
     <Link
       href={`/products/${product.slug}`}
+      prefetch={true}
       className="group block transition-all duration-300 hover:-translate-y-1.5 h-full"
       id={`product-card-${product.id}`}
     >

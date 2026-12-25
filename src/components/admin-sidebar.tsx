@@ -95,13 +95,14 @@ export function AdminSidebar() {
               <Link
                 key={item.name}
                 href={item.href}
+                prefetch={true}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
                   isActive
-                    ? "gradient-primary text-white"
-                    : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
+                    ? "bg-primary text-white font-semibold shadow-sm"
+                    : "text-on-surface-variant hover:text-on-surface hover:bg-surface-container"
                 }`}
               >
-                <item.icon className={`w-4 h-4 ${isActive ? "text-white" : "text-on-surface-variant"}`} />
+                <item.icon className="w-4 h-4 shrink-0" />
                 {item.name}
               </Link>
             );
