@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
-import { ShoppingCart, Menu, X, User, LogOut, Shield, ChevronDown, ShoppingBag, Droplet, Sparkles, Flame, Sun, Sprout, Heart } from "lucide-react";
+import { ShoppingCart, Menu, X, User, LogOut, Shield, ChevronDown, ShoppingBag, Flame } from "lucide-react";
 import { useCartStore } from "@/lib/store/cart-store";
 import { useAuthStore } from "@/lib/store/auth-store";
 import { CartDrawer } from "./cart-drawer";
@@ -12,8 +12,6 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  const [megaMenuOpen, setMegaMenuOpen] = useState(false);
-  const [mobileMegaOpen, setMobileMegaOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const { toggleCart } = useCartStore();
   const itemCount = useCartStore((s) => s.items.reduce((c, i) => c + i.quantity, 0));
@@ -42,9 +40,7 @@ export function Navbar() {
 
   const navLinks = [
     { label: "Home", href: "/" },
-    { label: "All Spices", href: "/products", isMegaMenu: true },
-    { label: "Pure Spices", href: "/products?category=pure-spices" },
-    { label: "Masala Blends", href: "/products?category=spice-blends" },
+    { label: "Products", href: "/products" },
     { label: "About Us", href: "/#about" },
     { label: "Contact", href: "/contact" },
   ];
@@ -101,77 +97,20 @@ export function Navbar() {
 
           {/* Center: Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-7">
-            {navLinks.map((link) => {
-              if (link.isMegaMenu) {
-                return (
-                  <div
-                    key={link.label}
-                    className="relative py-2"
-                    onMouseEnter={() => setMegaMenuOpen(true)}
-                    onMouseLeave={() => setMegaMenuOpen(false)}
-                  >
-                    <Link
-                      href="/products"
-                      className={`text-sm font-medium transition-colors flex items-center gap-1 pb-1 ${
-                        pathname === "/products"
-                          ? "text-primary font-semibold"
-                          : "text-on-surface-variant hover:text-on-surface"
-                      }`}
-                    >
-                      {link.label}
-                      <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${megaMenuOpen ? "rotate-180 text-primary" : "text-on-surface-variant"}`} />
-                    </Link>
-
-                    {/* Mega Menu Dropdown */}
-                    {megaMenuOpen && (
-                      <div className="absolute left-1/2 -translate-x-1/2 top-full mt-1 w-135 rounded-3xl bg-surface-container-lowest shadow-ambient-lg border border-outline-variant/60 p-5 grid grid-cols-2 gap-3 animate-slide-down z-50">
-                        {[
-                          { title: "Premium Turmeric Powder", desc: "100% natural, Salem sun-dried golden turmeric.", href: "/products/madras-flavours-premium-turmeric-powder-200g", icon: Sparkles },
-                          { title: "Premium Cumin Powder", desc: "Slow-roasted native jeera for intense aroma.", href: "/products/madras-flavours-premium-cumin-powder-200g", icon: Sprout },
-                          { title: "Premium Coriander Powder", desc: "Cold-milled native dhania for rich curry body.", href: "/products/madras-flavours-premium-coriander-powder-200g", icon: Sprout },
-                          { title: "Premium Red Chilli Powder", desc: "Sun-ripened, stem-cleaned fiery South Indian chilli.", href: "/products/madras-flavours-premium-red-chilli-powder-200g", icon: Flame },
-                          { title: "Black Pepper Powder", desc: "Fresh-cracked high-piperine Western Ghats pepper.", href: "/products/madras-flavours-black-pepper-powder-200g", icon: Flame },
-                          { title: "Heritage Garam Masala", desc: "Royal 12-spice artisanal Chettinad & Madras roast.", href: "/products/madras-flavours-garam-masala-powder-200g", icon: Sparkles },
-                        ].map((cat) => (
-                          <Link
-                            key={cat.title}
-                            href={cat.href}
-                            onClick={() => setMegaMenuOpen(false)}
-                            className="flex items-start gap-3 p-3 rounded-2xl hover:bg-primary/6 border border-transparent hover:border-primary/15 transition-all duration-200 group/item"
-                          >
-                            <div className="p-2 rounded-xl bg-primary/10 text-primary shrink-0 mt-0.5">
-                              <cat.icon className="w-4 h-4" />
-                            </div>
-                            <div className="flex flex-col gap-0.5">
-                              <span className="text-sm font-bold text-on-surface group-hover/item:text-primary transition-colors">
-                                {cat.title}
-                              </span>
-                              <span className="text-[11px] text-on-surface-variant leading-normal">
-                                {cat.desc}
-                              </span>
-                            </div>
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              }
-              return (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  onClick={(e) => handleNavLinkClick(e, link.label, link.href)}
-                  className={`text-sm font-medium transition-colors relative pb-1 ${
-                    pathname === link.href
-                      ? "text-primary font-semibold border-b-2 border-primary"
-                      : "text-on-surface-variant hover:text-on-surface"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
+            {navLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                onClick={(e) => handleNavLinkClick(e, link.label, link.href)}
+                className={`text-sm font-medium transition-colors relative pb-1 ${
+                  pathname === link.href
+                    ? "text-primary font-semibold border-b-2 border-primary"
+                    : "text-on-surface-variant hover:text-on-surface"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
 
           {/* Right: User + Cart */}
@@ -279,72 +218,23 @@ export function Navbar() {
         {mobileOpen && (
           <div className="lg:hidden absolute top-full left-0 right-0 bg-background shadow-lg animate-slide-down border-t border-border">
             <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-4">
-              {navLinks.map((link) => {
-                if (link.isMegaMenu) {
-                  return (
-                    <div key={link.label} className="flex flex-col gap-2">
-                      <div className="flex items-center justify-between py-2 w-full">
-                        <Link
-                          href="/products"
-                          onClick={() => setMobileOpen(false)}
-                          className="text-base font-semibold text-on-surface hover:text-primary transition-colors grow"
-                        >
-                          {link.label}
-                        </Link>
-                        <button
-                          onClick={() => setMobileMegaOpen(!mobileMegaOpen)}
-                          className="p-2 rounded-lg hover:bg-surface-container transition-colors"
-                          aria-label="Toggle categories"
-                        >
-                          <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${mobileMegaOpen ? "rotate-180 text-primary" : ""}`} />
-                        </button>
-                      </div>
-
-                      {mobileMegaOpen && (
-                        <div className="pl-4 flex flex-col gap-3 border-l border-outline-variant/60 py-1">
-                          {[
-                            { title: "Pure Turmeric Powder", href: "/products/madras-flavours-premium-turmeric-powder-200g" },
-                            { title: "Roasted Cumin Powder", href: "/products/madras-flavours-premium-cumin-powder-200g" },
-                            { title: "Native Coriander Powder", href: "/products/madras-flavours-premium-coriander-powder-200g" },
-                            { title: "Red Chilli Powder", href: "/products/madras-flavours-premium-red-chilli-powder-200g" },
-                            { title: "Black Pepper Powder", href: "/products/madras-flavours-black-pepper-powder-200g" },
-                            { title: "Heritage Garam Masala", href: "/products/madras-flavours-garam-masala-powder-200g" },
-                          ].map((cat) => (
-                            <Link
-                              key={cat.title}
-                              href={cat.href}
-                              onClick={() => {
-                                setMobileOpen(false);
-                                setMobileMegaOpen(false);
-                              }}
-                              className="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors py-1"
-                            >
-                              {cat.title}
-                            </Link>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  );
-                }
-                return (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    className={`text-base font-medium transition-colors py-2 ${
-                      pathname === link.href
-                        ? "text-primary font-semibold"
-                        : "text-on-surface hover:text-primary"
-                    }`}
-                    onClick={(e) => {
-                      setMobileOpen(false);
-                      handleNavLinkClick(e, link.label, link.href);
-                    }}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
+              {navLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className={`text-base font-medium transition-colors py-2 ${
+                    pathname === link.href
+                      ? "text-primary font-semibold"
+                      : "text-on-surface hover:text-primary"
+                  }`}
+                  onClick={(e) => {
+                    setMobileOpen(false);
+                    handleNavLinkClick(e, link.label, link.href);
+                  }}
+                >
+                  {link.label}
+                </Link>
+              ))}
 
               {/* Mobile auth links */}
               <div className="border-t border-outline-variant pt-4 mt-2">

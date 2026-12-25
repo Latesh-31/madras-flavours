@@ -22,10 +22,7 @@ import { motion, useInView } from "framer-motion";
 import { Navbar } from "@/components/navbar";
 import { HeroSection } from "@/components/hero-section";
 import { Footer } from "@/components/footer";
-import { CategoryCards } from "@/components/category-cards";
 import { WhyChooseUs } from "@/components/why-choose-us";
-import { ProductCard } from "@/components/product-card";
-import { useProductsStore } from "@/lib/store/products-store";
 
 // Statistics Auto Countup helper
 function AnimatedNumber({ value, duration = 1.5 }: { value: number; duration?: number }) {
@@ -97,14 +94,6 @@ const reviews = [
 
 export default function HomeClient() {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const { products, fetchProducts } = useProductsStore();
-
-  useEffect(() => {
-    fetchProducts();
-  }, [fetchProducts]);
-
-  const featured = products.filter((p) => p.featured);
-  const displayedProducts = (featured.length > 0 ? featured : products).slice(0, 8);
 
   // Indefinite carousel scroller loop
   useEffect(() => {
@@ -135,56 +124,10 @@ export default function HomeClient() {
       <Navbar />
       <HeroSection />
 
-      {/* ── SECTION 1: CATEGORY EXPLORER ── */}
-      <section className="py-16 px-4 sm:px-6 bg-surface-container-low/30 border-b border-outline-variant/30">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-10">
-            <span className="text-xs font-bold text-primary uppercase tracking-widest block mb-2">
-              Browse by Category
-            </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-on-surface">
-              Pure Artisanal Farm Harvests
-            </h2>
-          </div>
-          <CategoryCards />
-        </div>
-      </section>
-
-      {/* ── SECTION 2: FEATURED PRODUCTS ── */}
-      <section className="py-24 px-4 sm:px-6 bg-background">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
-            <div>
-              <span className="text-xs font-bold text-primary uppercase tracking-widest block mb-2">
-                Handpicked Favorites
-              </span>
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-on-surface">
-                Our Signature Harvests
-              </h2>
-              <p className="mt-2 text-base text-on-surface-variant max-w-xl">
-                Directly ground from farm-fresh harvests with zero chemical processing or artificial additives.
-              </p>
-            </div>
-            <Link
-              href="/products"
-              className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-amber-700 transition-colors"
-            >
-              View Full Catalog <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {displayedProducts.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 3: THE PRAKRITI PROMISE ── */}
+      {/* ── SECTION 1: THE MADRAS FLAVOURS PROMISE ── */}
       <WhyChooseUs />
 
-      {/* ── SECTION 4: ABOUT OUR ETHICAL HARVESTING ── */}
+      {/* ── SECTION 2: ABOUT OUR HERITAGE & SOURCING ── */}
       <section className="py-24 px-4 sm:px-6 bg-background" id="about">
         <div className="max-w-7xl mx-auto relative overflow-hidden rounded-3xl p-8 md:py-20 md:px-16 border border-amber-950/20 shadow-xl bg-linear-to-br from-[#291e14] via-[#1f170f] to-[#140e0a] text-white">
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
