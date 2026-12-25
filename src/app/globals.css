@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: #faf7f2;
+  --color-foreground: #2d261e;
+  --color-card: #ffffff;
+  --color-card-foreground: #2d261e;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #2d261e;
+  --color-primary: #d97706;
+  --color-primary-dim: #b45309;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f4ede2;
+  --color-secondary-foreground: #2d261e;
+  --color-muted: #f2eae0;
+  --color-muted-foreground: #6b5e51;
+  --color-accent: #059669;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #9f403d;
+  --color-destructive-foreground: #fff7f6;
+  --color-border: rgba(180, 160, 130, 0.2);
+  --color-input: #f4ede2;
+  --color-ring: #d97706;
+  --color-chart-1: #d97706;
+  --color-chart-2: #059669;
+  --color-chart-3: #854d0e;
+  --color-chart-4: #dc2626;
+  --color-chart-5: #78716c;
+
+  --color-surface: #faf7f2;
+  --color-surface-dim: #ded6c8;
+  --color-surface-container: #f4ede2;
+  --color-surface-container-low: #f8f3ea;
+  --color-surface-container-high: #eee5d8;
+  --color-surface-container-highest: #e4d8c8;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-surface: #2d261e;
+  --color-on-surface-variant: #6b5e51;
+  --color-outline: #8c7d6e;
+  --color-outline-variant: rgba(180, 160, 130, 0.2);
+  --color-primary-container: #fef3c7;
+  --color-tertiary: #047857;
+
+  --color-sidebar-background: #faf7f2;
+  --color-sidebar-foreground: #2d261e;
+  --color-sidebar-primary: #d97706;
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent: #f4ede2;
+  --color-sidebar-accent-foreground: #2d261e;
+  --color-sidebar-border: rgba(180, 160, 130, 0.2);
+  --color-sidebar-ring: #d97706;
+
+  --radius-lg: 1.5rem;
+  --radius-md: 1rem;
+  --radius-sm: 0.75rem;
+  --radius-xl: 2rem;
+  --radius-2xl: 2.5rem;
+  --radius-3xl: 3rem;
+
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+
+  --animate-fade-in: fade-in 0.5s ease-out;
+  --animate-slide-up: slide-up 0.5s ease-out;
+  --animate-slide-down: slide-down 0.3s ease-out;
+  --animate-scale-in: scale-in 0.3s ease-out;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(250, 247, 242, 0.82);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  .glass-dark {
+    background: rgba(30, 24, 18, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  }
+
+  .gradient-organic {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  }
+
+  .gradient-hero {
+    background: var(--color-background);
+  }
+
+  .shadow-ambient {
+    box-shadow: 0 8px 60px rgba(217, 119, 6, 0.08), 0 2px 20px rgba(45, 38, 30, 0.04);
+  }
+
+  .shadow-ambient-lg {
+    box-shadow: 0 16px 80px rgba(217, 119, 6, 0.12), 0 4px 40px rgba(45, 38, 30, 0.06);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #d97706 0%, #78350f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
