@@ -11,15 +11,8 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolvedParams = await params;
   const slug = resolvedParams.slug;
-  const supabase = await createClient();
 
-  const { data: product } = await supabase
-    .from("products")
-    .select("name, description, image")
-    .eq("slug", slug)
-    .single();
-
-  const metaProduct = product || fallbackProducts.find((p) => p.slug === slug);
+  const metaProduct = fallbackProducts.find((p) => p.slug === slug);
 
   if (!metaProduct) {
     return {
@@ -48,6 +41,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [metaProduct.image || "/images/logo.jpeg"],
     },
   };
+}
+
+export function generateStaticParams() {
+  return fallbackProducts.map((product) => ({
+    slug: product.slug,
+  }));
 }
 
 export default async function Page({ params }: Props) {
